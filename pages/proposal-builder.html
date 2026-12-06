@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal Builder</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="proposal-builder">
+<main>
+<h1>Proposal Builder</h1>
+<div class="card">
+<h2>Request RQ-0007</h2>
+<dl class="kv"><dt>Client</dt><dd>Alpha Tech Sdn Bhd (Ali Rahman)</dd><dt>Required solution</dt><dd>Mobile application: "Mobile booking app"</dd><dt>Estimated budget</dt><dd>RM45,000.00</dd><dt>Expected completion</dt><dd>30 June 2027</dd><dt>Required features</dt><dd>Online booking calendar; card payment; email reminders</dd></dl>
+</div>
+<div class="card">
+<h2>Proposal</h2>
+<form id="f">
+<div class="row">
+<div class="f"><label for="cost">Estimated cost (RM)</label><input id="cost" type="number" min="1" step="0.01" required data-msg="Enter a cost above 0" value="40000"></div>
+<div class="f"><label for="rp">Response period</label><input id="rp" readonly><div class="hint">Set by NovaTech in System Settings.</div></div>
+</div>
+<div class="row">
+<div class="f"><label for="sd">Schedule: start</label><input id="sd" type="date" required data-msg="Choose a start date" value="2027-03-01"></div>
+<div class="f"><label for="ed">Schedule: end</label><input id="ed" type="date" required data-msg="Choose an end date" value="2027-06-30"></div>
+</div>
+<div class="f"><label for="dl">Deliverables</label><textarea id="dl" required data-msg="List the deliverables">Booking calendar and customer app
+Payment module
+Admin screens and user guide</textarea></div>
+<div class="f"><label for="tc">Terms and conditions</label><textarea id="tc" required data-msg="Enter the terms">Initial payment of 30% confirms the project. Changes that need extra payment start only after written client approval.</textarea></div>
+<div class="actions"><button class="btn" type="submit">Issue proposal to client</button></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+$('#rp').value = S.get('period', 14) + ' days from the issue date';
+onSubmit($('#f'), () => {
+  if ($('#ed').value < $('#sd').value) return banner('bad', 'The end date cannot be before the start date.');
+  banner('ok', 'Proposal <b>PR-0007</b> issued to Alpha Tech. The client can approve it for ' + S.get('period', 14) + ' days; it is cancelled automatically after that. The project reference is created only after the initial payment.');
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Assessment</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="impact-assessment">
+<main>
+<h1>Impact Assessment</h1>
+<div class="card">
+<h2>CR-001, PDF export of reports <span id="st" class="tag"></span></h2>
+<dl class="kv"><dt>Project</dt><dd>NT-2027-0001 Mobile booking app</dd><dt>Requested by</dt><dd>Client, Alpha Tech Sdn Bhd (comment of 14 Apr 2027)</dd><dt>Current completion</dt><dd>30 June 2027</dd></dl>
+</div>
+<div class="card">
+<h2>Effect of the change</h2>
+<form id="f">
+<div class="row3 row">
+<div class="f"><label for="co">Cost effect (RM)</label><input id="co" type="number" min="0" step="0.01" required data-msg="Enter the cost effect (0 if none)"></div>
+<div class="f"><label for="rs">Resource effect</label><input id="rs" required data-msg="Enter the resource effect"></div>
+<div class="f"><label for="tm">Time effect (working days)</label><input id="tm" type="number" min="0" required data-msg="Enter the time effect (0 if none)"></div>
+</div>
+<p class="hint">Suggested values from the test data: RM3,500, one developer, 4 working days.</p>
+<div id="calc" class="note"></div>
+<div class="actions"><button class="btn" type="submit" id="sv">Save assessment</button></div>
+</form>
+</div>
+<div class="card">
+<h2>Work on the change</h2>
+<p id="gate" class="note" style="margin-top:0"></p>
+<button class="btn" id="start" disabled>Start work on this change</button>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const label = { open: ['Open', ''], assessed: ['Assessed', 'warn'], approved: ['Approved', 'ok'], rejected: ['Rejected', 'bad'] };
+function endDate(days) { const d = new Date(2027, 5, 30); while (days > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) days--; } return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function show() {
+  const s = S.get('change', 'open'); $('#st').className = 'tag ' + label[s][1]; $('#st').textContent = label[s][0];
+  if (s !== 'open') { $('#co').value = S.get('ccost'); $('#rs').value = S.get('cres'); $('#tm').value = S.get('cdays'); $('#calc').innerHTML = 'Additional payment: <b>' + money(S.get('ccost')) + '</b>. New completion date: <b>' + endDate(+S.get('cdays')) + '</b>.'; }
+  $('#start').disabled = s !== 'approved';
+  $('#gate').textContent = { open: 'Assess the change first.', assessed: 'The client has been notified. Work on a change that needs extra payment cannot start before the client approves (FR-13). Log in as Client and open Change Approval.', approved: 'Approved. The schedule and tasks are updated and work can start.', rejected: 'The client rejected the change. No work starts and the schedule is unchanged.' }[s];
+}
+onSubmit($('#f'), () => {
+  S.set('ccost', $('#co').value); S.set('cres', $('#rs').value); S.set('cdays', $('#tm').value);
+  S.set('change', +$('#co').value > 0 ? 'assessed' : 'approved'); show();
+  banner('ok', +$('#co').value > 0 ? 'Assessment saved. Status: Assessed. The client was notified and must approve the extra payment.' : 'Assessment saved. No extra payment, so the change is approved without client approval.');
+});
+$('#start').onclick = () => toast('Tasks for CR-001 created in the schedule');
+show();
+});
+</script>
+</body>
+</html>

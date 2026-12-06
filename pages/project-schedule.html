@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Schedule</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="project-schedule">
+<main>
+<h1>Project Schedule</h1>
+<div class="card">
+<h2>Project NT-2027-0001, Mobile booking app (Alpha Tech Sdn Bhd)</h2>
+<table id="t"><thead><tr><th>Milestone</th><th>Start</th><th>End</th><th>Status</th></tr></thead><tbody>
+<tr><td>Design</td><td>1 Mar 2027</td><td>19 Mar 2027</td><td><span class="tag ok">Done</span></td></tr>
+<tr><td>Build</td><td>22 Mar 2027</td><td>21 May 2027</td><td><span class="tag info">In progress</span></td></tr>
+<tr><td>Testing</td><td>24 May 2027</td><td>11 Jun 2027</td><td><span class="tag">Planned</span></td></tr>
+<tr><td>Release and training</td><td>14 Jun 2027</td><td>30 Jun 2027</td><td><span class="tag">Planned</span></td></tr>
+</tbody></table>
+</div>
+<div class="card">
+<h2>Add a milestone</h2>
+<form id="f">
+<div class="row3 row">
+<div class="f"><label for="nm">Milestone name</label><input id="nm" required data-msg="Enter a name"></div>
+<div class="f"><label for="sd">Start</label><input id="sd" type="date" required data-msg="Choose a start date"></div>
+<div class="f"><label for="ed">End</label><input id="ed" type="date" required data-msg="Choose an end date"></div>
+</div>
+<div class="actions"><button class="btn sec" type="submit">Add milestone</button><a class="btn" href="team-assignment.html">Next: assign team members</a></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const d = v => new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+onSubmit($('#f'), () => {
+  if ($('#ed').value < $('#sd').value) return banner('bad', 'The end date cannot be before the start date.');
+  $('#t tbody').insertAdjacentHTML('beforeend', `<tr><td></td><td>${d($('#sd').value)}</td><td>${d($('#ed').value)}</td><td><span class="tag">Planned</span></td></tr>`);
+  $('#t tbody tr:last-child td').textContent = $('#nm').value; $('#f').reset(); toast('Milestone added');
+});
+});
+</script>
+</body>
+</html>

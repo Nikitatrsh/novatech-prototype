@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management Dashboard</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="management-dashboard">
+<main>
+<h1>Management Dashboard</h1>
+<div class="f" style="max-width:240px"><label for="mo">Report period</label><select id="mo"><option value="jun">June 2027</option><option value="may">May 2027</option></select></div>
+<div class="kpis" id="k"></div>
+<div class="card"><h2>Revenue per month (RM thousand)</h2><div class="hbars" id="b"></div></div>
+<div class="card"><h2>Late milestones</h2>
+<table><thead><tr><th>Project</th><th>Milestone</th><th>Planned end</th><th>Days late</th></tr></thead><tbody>
+<tr><td>NT-2027-0001 Mobile booking app</td><td>Build</td><td>21 May 2027</td><td>7</td></tr>
+<tr><td>NT-2027-0004 Retail dashboard</td><td>Testing</td><td>28 May 2027</td><td>3</td></tr>
+</tbody></table>
+<div class="actions"><button class="btn sec" id="pdf">Export report as PDF</button></div></div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const D = { jun: [30, 'RM148,200', 2, 'RM21,400', '4.4 / 5'], may: [27, 'RM131,600', 3, 'RM19,800', '4.3 / 5'] };
+const rev = [[ 'Jan', 40 ], [ 'Feb', 72 ], [ 'Mar', 96 ], [ 'Apr', 118 ], [ 'May', 132 ], [ 'Jun', 148 ]];
+$('#b').innerHTML = rev.map(r => `<div><i style="height:${r[1]}px"></i>${r[0]}<br>${r[1]}</div>`).join('');
+function draw() {
+  const d = D[$('#mo').value];
+  $('#k').innerHTML = ['Active projects', 'Revenue', 'Late milestones', 'Supplier costs', 'Average rating'].map((n, i) => `<div class="kpi"><span>${n}</span><b>${d[i]}</b></div>`).join('');
+}
+$('#mo').onchange = draw; draw();
+$('#pdf').onclick = () => toast('Prototype: the PDF export is not built (NFR-09)');
+});
+</script>
+</body>
+</html>

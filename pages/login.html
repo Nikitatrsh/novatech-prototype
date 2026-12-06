@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="login">
+<main>
+<h1>Login</h1>
+<div class="card">
+<form id="f">
+<div class="f"><label for="em">Email</label><input id="em" type="email" required data-msg="Enter your email address"></div>
+<div class="f"><label for="pw">Password</label><input id="pw" type="password" required data-msg="Enter your password"></div>
+<div class="actions"><button class="btn" type="submit">Log in</button></div>
+</form>
+<p class="note">New client? <a href="client-registration.html">Register a client account</a>. New supplier? <a href="supplier-registration.html">Register as a supplier</a>.</p>
+</div>
+<div class="card">
+<h2>Prototype demo accounts</h2>
+<p class="note" style="margin-top:0">Click an account to fill the form, then press Log in. Each role sees only its own menu.</p>
+<table id="demo"><thead><tr><th>Role</th><th>Email</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const f = $('#f');
+$('#demo tbody').innerHTML = Object.keys(DEMO).map(r => `<tr><td>${ROLES[r][0]}</td><td>${DEMO[r][0]}</td><td><button type="button" class="btn sec small" data-r="${r}">Use</button></td></tr>`).join('');
+$$('#demo button').forEach(b => b.onclick = () => { $('#em').value = DEMO[b.dataset.r][0]; $('#pw').value = DEMO[b.dataset.r][1]; });
+onSubmit(f, () => {
+  const r = Object.keys(DEMO).find(k => DEMO[k][0] === $('#em').value.trim().toLowerCase() && DEMO[k][1] === $('#pw').value);
+  if (!r) return banner('bad', 'Invalid email or password.');
+  S.set('role', r); go(ROLES[r][2] + '.html');
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Registration</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="client-registration">
+<main>
+<h1>Client Registration</h1>
+<div class="card">
+<form id="f">
+<div class="f"><label for="co">Company name</label><input id="co" required data-msg="Enter the company name"></div>
+<div class="row">
+<div class="f"><label for="nm">Contact name</label><input id="nm" required data-msg="Enter a contact name"></div>
+<div class="f"><label for="ph">Phone</label><input id="ph" type="tel" required data-msg="Enter a phone number"></div>
+</div>
+<div class="f"><label for="em">Email (used to log in)</label><input id="em" type="email" required data-msg="Enter a valid email address"></div>
+<div class="row">
+<div class="f"><label for="pw">Password</label><input id="pw" type="password" required minlength="8" data-msg="Use at least 8 characters"><div class="hint">At least 8 characters.</div></div>
+<div class="f"><label for="pw2">Repeat password</label><input id="pw2" type="password" required data-msg="Repeat the password"></div>
+</div>
+<div class="actions"><button class="btn" type="submit">Create account</button><a class="btn sec" href="login.html">Back to login</a></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => {
+  const em = $('#em').value.trim().toLowerCase();
+  if (em === DEMO.client[0]) return banner('bad', 'This email is already registered.');
+  if ($('#pw').value !== $('#pw2').value) return banner('bad', 'The two passwords are not the same.');
+  banner('ok', 'Account created. <a href="login.html">Log in</a> to submit your first project request.');
+  $('#f').reset();
+});
+});
+</script>
+</body>
+</html>

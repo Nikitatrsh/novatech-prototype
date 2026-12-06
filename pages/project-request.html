@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Request Form</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="project-request">
+<main>
+<h1>Project Request Form</h1>
+<div class="card">
+<form id="f">
+<div class="f"><label for="sol">Required solution</label>
+<select id="sol" required data-msg="Choose a solution type"><option value="">Choose...</option><option>Web application</option><option selected>Mobile application</option><option>Cloud solution</option><option>Systems integration</option><option>Software maintenance</option></select></div>
+<div class="f"><label for="obj">Objectives</label><textarea id="obj" required data-msg="Describe the objectives">Let customers book and pay for appointments from their phones.</textarea></div>
+<div class="row">
+<div class="f"><label for="dt">Expected completion date</label><input id="dt" type="date" min="2027-01-06" required data-msg="Completion date must be in the future"></div>
+<div class="f"><label for="bg">Estimated budget (RM)</label><input id="bg" type="number" min="1" step="1" required data-msg="Enter a budget above 0" value="45000"></div>
+</div>
+<div class="f"><label for="ft">Required features (one per line)</label><textarea id="ft" required data-msg="List at least one feature">Online booking calendar
+Card payment
+Email reminders</textarea></div>
+<div class="f"><label for="ot">Other requirements (optional)</label><textarea id="ot"></textarea></div>
+<div class="actions"><button class="btn" type="submit">Submit request</button></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => banner('ok', 'Request <b>RQ-0007</b> submitted. NovaTech will prepare a proposal; you will find it under <a href="proposal-review.html">Proposal Review</a>.'));
+});
+</script>
+</body>
+</html>

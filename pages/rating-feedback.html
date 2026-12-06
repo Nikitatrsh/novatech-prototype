@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating and Feedback</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="rating-feedback">
+<main>
+<h1>Rating and Feedback</h1>
+<div class="card">
+<p style="margin-top:0">Optional, but it helps NovaTech improve. Rate from 1 (poor) to 5 (excellent).</p>
+<form id="f">
+<div id="r"></div>
+<div class="f"><label for="cm">Comments (optional)</label><textarea id="cm"></textarea></div>
+<div class="actions"><button class="btn" type="submit">Submit feedback</button><a class="btn sec" href="project-progress.html">Skip</a></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+$('#r').innerHTML = ['Quality of service', 'Communication', 'Project delivery', 'Overall experience'].map((n, i) =>
+  `<div class="f"><label>${n}</label><div class="chk">` + [1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="r${i}" value="${v}" ${v === 1 ? 'required data-msg="Choose a rating"' : ''}>${v}</label>`).join('') + '</div></div>').join('');
+onSubmit($('#f'), () => { banner('ok', 'Thank you. Your feedback for project NT-2027-0001 is saved.'); $('#f').hidden = true; });
+});
+</script>
+</body>
+</html>

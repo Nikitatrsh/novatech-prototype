@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Scheduler</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="meeting-scheduler">
+<main>
+<h1>Meeting Scheduler</h1>
+<div class="card">
+<h2>New online meeting</h2>
+<form id="f">
+<div class="row">
+<div class="f"><label for="dt">Date</label><input id="dt" type="date" min="2027-01-06" required data-msg="Choose a future date"></div>
+<div class="f"><label for="tm">Time</label><input id="tm" type="time" required data-msg="Choose a time"></div>
+</div>
+<div class="f"><label>Participants</label><div class="chk"><label><input type="checkbox" name="p" checked>Ali Rahman (client)</label><label><input type="checkbox" name="p" checked>Nurul Aina (project manager)</label><label><input type="checkbox" name="p">Daniel Lim (engineer)</label></div></div>
+<div class="f"><label for="ag">Agenda</label><textarea id="ag" required data-msg="Enter an agenda"></textarea></div>
+<div class="actions"><button class="btn" type="submit">Schedule on Zoom</button></div>
+</form>
+</div>
+<div class="card">
+<h2>Meeting records</h2>
+<table id="t"><thead><tr><th>Date</th><th>Participants</th><th>Agenda</th><th>Outcomes</th></tr></thead><tbody>
+<tr><td>1 Mar 2027, 10:00</td><td>Ali, Nurul, Daniel</td><td>Kick-off and scope</td><td>Scope confirmed; weekly review on Thursdays.</td></tr>
+</tbody></table>
+<form id="g" style="margin-top:14px"><div class="f"><label for="oc">Record outcomes of the selected meeting</label><textarea id="oc" required data-msg="Write the outcomes"></textarea></div><button class="btn sec" type="submit">Save outcomes</button></form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+let last = null;
+onSubmit($('#f'), () => {
+  const who = $$('input[name=p]:checked').map(x => x.parentNode.textContent.split(' ')[0]).join(', ');
+  if (!who) return banner('bad', 'Select at least one participant.');
+  const tr = document.createElement('tr'); ['', who, '', 'Not recorded yet'].forEach((v, i) => { const td = tr.insertCell(); td.textContent = i === 0 ? $('#dt').value + ', ' + $('#tm').value : i === 2 ? $('#ag').value : v; });
+  $('#t tbody').append(tr); last = tr; banner('ok', 'Meeting booked. A Zoom link was emailed to all participants. Date, time, participants and agenda are stored in the meeting record.'); $('#f').reset();
+});
+onSubmit($('#g'), () => { const tr = last || $('#t tbody tr:last-child'); tr.cells[3].textContent = $('#oc').value; $('#g').reset(); toast('Outcomes saved'); });
+});
+</script>
+</body>
+</html>

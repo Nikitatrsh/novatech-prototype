@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal Review</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="proposal-review">
+<main>
+<h1>Proposal Review</h1>
+<p class="proto">Prototype states: <a href="proposal-review.html">open (11 days left)</a> &middot; <a href="proposal-review.html?state=reminder">reminder (2 days left)</a> &middot; <a href="proposal-review.html?state=expired">expired (cancelled by the scheduler)</a></p>
+<div id="msg"></div>
+<div class="card">
+<h2>Proposal PR-0007 <span id="st" class="tag info">Awaiting your response</span></h2>
+<dl class="kv"><dt>Request</dt><dd>RQ-0007, Mobile booking app</dd><dt>Prepared by</dt><dd>Nurul Aina, Project Manager</dd><dt>Estimated cost</dt><dd>RM40,000.00</dd><dt>Schedule</dt><dd>1 March 2027 to 30 June 2027</dd><dt>Deliverables</dt><dd>Booking calendar and customer app; payment module; admin screens and user guide</dd><dt>Terms and conditions</dt><dd>Initial payment of 30% confirms the project. Changes that need extra payment start only after written client approval.</dd></dl>
+</div>
+<div class="card">
+<h2>Time left to respond</h2>
+<p id="when" style="margin-bottom:8px"></p>
+<div class="bar" id="bar"><i></i></div>
+<div class="actions"><button class="btn" id="ok">Approve and continue to payment</button><button class="btn danger" id="no">Decline</button></div>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const P = +S.get('period', 14), st = new URLSearchParams(location.search).get('state');
+const issued = new Date(2027, 1, 9), day = 864e5, fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const gone = st === 'expired' ? P + 1 : st === 'reminder' ? P - 2 : 3, left = P - gone;
+const exp = new Date(issued.getTime() + P * day);
+$('#when').innerHTML = 'Issued ' + fmt(issued) + '. Response period: ' + P + ' days. Expires ' + fmt(exp) + '. ' + (left > 0 ? '<b>' + left + ' days left.</b>' : '<b>Expired.</b>');
+$('#bar i').style.width = Math.max(0, Math.min(100, left / P * 100)) + '%';
+if (st === 'reminder') banner('warn', 'Reminder sent by email: this proposal expires in ' + left + ' days. (Reminder is a Could item, US-31.)');
+if (st === 'expired') {
+  $('#st').className = 'tag bad'; $('#st').textContent = 'Cancelled'; $('#ok').disabled = $('#no').disabled = true; $('#bar').classList.add('late');
+  banner('bad', 'No response within ' + P + ' days. The system scheduler cancelled this request automatically and emailed you (FR-05).');
+}
+$('#ok').onclick = () => go('initial-payment.html');
+$('#no').onclick = () => { if (!confirm('Decline this proposal? The request will be closed.')) return; $('#st').className = 'tag bad'; $('#st').textContent = 'Declined'; $('#ok').disabled = $('#no').disabled = true; banner('info', 'You declined the proposal. The request is closed and the project manager is notified.'); };
+});
+</script>
+</body>
+</html>

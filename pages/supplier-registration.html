@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Registration</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="supplier-registration">
+<main>
+<h1>Supplier Registration</h1>
+<div class="card">
+<form id="f">
+<div class="f"><label for="co">Company name</label><input id="co" required data-msg="Enter the company name"></div>
+<div class="row">
+<div class="f"><label for="rn">Company registration no.</label><input id="rn" required data-msg="Enter the registration number"></div>
+<div class="f"><label for="em">Contact email</label><input id="em" type="email" required data-msg="Enter a valid email address"></div>
+</div>
+<div class="f"><label>Service categories</label>
+<div class="chk"><label><input type="checkbox" name="cat" value="Cloud hosting" checked>Cloud hosting</label><label><input type="checkbox" name="cat">Software licences</label><label><input type="checkbox" name="cat">Design services</label><label><input type="checkbox" name="cat">Technical support</label></div></div>
+<div class="row">
+<div class="f"><label for="pr">Proposed pricing (RM per month)</label><input id="pr" type="number" min="1" step="0.01" required data-msg="Enter a price above 0"></div>
+<div class="f"><label for="dc">Supporting documents</label><input id="dc" type="file" required data-msg="Attach at least one document"><div class="hint">Prototype: the file is not uploaded.</div></div>
+</div>
+<div class="actions"><button class="btn" type="submit">Submit registration</button><a class="btn sec" href="login.html">Back to login</a></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => {
+  if (!$$('input[name=cat]:checked').length) return banner('bad', 'Select at least one service category.');
+  banner('ok', 'Registration sent. Status: <b>Pending approval</b>. An administrator reviews it, and you can take part in projects only after approval.');
+  $('#f').reset();
+});
+});
+</script>
+</body>
+</html>

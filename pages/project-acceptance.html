@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Acceptance</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="project-acceptance">
+<main>
+<h1>Project Acceptance</h1>
+<div id="rec"></div>
+<div class="card">
+<h2>NT-2027-0001, Mobile booking app</h2>
+<table><tbody>
+<tr><td>Agreed cost (proposal PR-0007)</td><td class="n">RM40,000.00</td></tr>
+<tr><td>Approved change CR-001 (PDF export)</td><td class="n">RM3,500.00</td></tr>
+<tr class="total"><td>Total project cost</td><td class="n">RM43,500.00</td></tr>
+<tr><td>Paid: initial payment</td><td class="n">RM12,000.00</td></tr>
+<tr><td>Paid: change payment</td><td class="n">RM3,500.00</td></tr>
+<tr class="total"><td>Outstanding payment</td><td class="n">RM28,000.00</td></tr>
+</tbody></table>
+<form id="f" style="margin-top:16px">
+<div class="f"><label><input type="checkbox" id="cf" required data-msg="Tick the box to confirm acceptance"> I confirm that the system was delivered and works as agreed.</label></div>
+<div class="actions"><button class="btn" type="submit">Accept project</button></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => {
+  $('#f').hidden = true;
+  $('#rec').innerHTML = '<div class="banner ok"><b>Completion record generated.</b> Project NT-2027-0001 accepted on 6 July 2027. Outstanding payment of RM28,000.00 is invoiced. <a href="rating-feedback.html">Rate the service</a> (optional).</div>';
+});
+});
+</script>
+</body>
+</html>

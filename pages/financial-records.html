@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Records</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="financial-records">
+<main>
+<h1>Financial Records</h1>
+<div class="card">
+<div class="f" style="max-width:260px"><label for="ty">Payment type</label><select id="ty"><option value="">All</option><option>Initial</option><option>Change</option><option>Supplier</option></select></div>
+<table id="t"><thead><tr><th>Date</th><th>Type</th><th>Party</th><th>Project</th><th class="n">Amount</th></tr></thead><tbody></tbody><tfoot><tr class="total"><td colspan="4">Total of rows shown</td><td class="n" id="sum"></td></tr></tfoot></table>
+<p class="note">Received from clients: positive. Paid to suppliers: negative. Every record keeps user, date and time (NFR-03).</p>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const rows = [['15 Feb 2027', 'Initial', 'Alpha Tech Sdn Bhd', 'NT-2027-0001', 12000], ['28 Apr 2027', 'Change', 'Alpha Tech Sdn Bhd', 'NT-2027-0001', 3500], ['3 Jun 2027', 'Supplier', 'CloudHost Sdn Bhd (May)', 'several', -7200]];
+if (S.get('supplierPaid') === 'yes') rows.push(['5 Jul 2027', 'Supplier', 'CloudHost Sdn Bhd (June)', 'several', -7600]);
+function draw() {
+  const f = $('#ty').value, v = rows.filter(r => !f || r[1] === f);
+  $('#t tbody').innerHTML = v.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${money(r[4])}</td></tr>`).join('');
+  $('#sum').textContent = money(v.reduce((a, r) => a + r[4], 0));
+}
+$('#ty').onchange = draw; draw();
+});
+</script>
+</body>
+</html>

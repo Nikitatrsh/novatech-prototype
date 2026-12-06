@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Tasks</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="my-tasks">
+<main>
+<h1>My Tasks</h1>
+<div class="card">
+<h2>Project NT-2027-0001, assigned to Daniel Lim</h2>
+<table id="t"><thead><tr><th>Task</th><th>Due</th><th>Progress</th><th>Update progress (%)</th><th></th></tr></thead><tbody>
+<tr><td>T-101 Booking calendar screens</td><td>16 Apr 2027</td><td><div class="bar"><i style="width:60%"></i></div><span class="note">60%</span></td><td><input type="number" min="0" max="100" value="60" aria-label="Progress T-101"></td><td><button class="btn small">Save</button></td></tr>
+<tr><td>T-102 Payment form</td><td>7 May 2027</td><td><div class="bar"><i style="width:0%"></i></div><span class="note">0%</span></td><td><input type="number" min="0" max="100" value="0" aria-label="Progress T-102"></td><td><button class="btn small">Save</button></td></tr>
+<tr><td>T-103 Email reminders</td><td>21 May 2027</td><td><div class="bar"><i style="width:100%"></i></div><span class="note">100%</span></td><td><input type="number" min="0" max="100" value="100" aria-label="Progress T-103"></td><td><button class="btn small">Save</button></td></tr>
+</tbody></table>
+</div>
+<div class="card">
+<h2>Upload a document</h2>
+<form id="f">
+<div class="row"><div class="f"><label for="tk">Task</label><select id="tk"><option>T-101</option><option>T-102</option><option>T-103</option></select></div>
+<div class="f"><label for="fl">File</label><input id="fl" type="file" required data-msg="Choose a file"></div></div>
+<div class="actions"><button class="btn sec" type="submit">Upload</button><a class="btn sec" href="issue-report.html">Report an issue</a></div>
+<ul id="docs" class="note"><li>T-101: calendar-wireframes.pdf</li></ul>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+$$('#t tbody tr').forEach(r => r.querySelector('button').onclick = () => {
+  const i = r.querySelector('input'), v = i.value;
+  if (v === '' || v < 0 || v > 100) return banner('bad', 'Progress must be between 0 and 100.');
+  r.querySelector('.bar i').style.width = v + '%'; r.querySelector('.note').textContent = v + '%'; toast('Progress saved: ' + r.cells[0].textContent.split(' ')[0] + ' at ' + v + '%');
+});
+onSubmit($('#f'), () => { const li = document.createElement('li'); li.textContent = $('#tk').value + ': ' + $('#fl').files[0].name; $('#docs').append(li); $('#f').reset(); toast('Document attached'); });
+});
+</script>
+</body>
+</html>

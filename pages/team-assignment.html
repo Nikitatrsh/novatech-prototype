@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Assignment</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="team-assignment">
+<main>
+<h1>Team Assignment</h1>
+<div class="card">
+<div class="row">
+<div class="f"><label for="tk">Task to staff</label><select id="tk"><option>Build: booking calendar</option><option>Build: payment module</option><option>Testing: system test</option></select></div>
+<div class="f"><label for="sk">Filter by skill</label><select id="sk"><option value="">All skills</option><option>React</option><option>Node.js</option><option>Figma</option><option>Jest</option></select></div>
+</div>
+<table id="emp"><thead><tr><th>Employee</th><th>Role</th><th>Skills</th><th>Availability</th><th></th></tr></thead><tbody>
+<tr data-s="React Node.js"><td>Daniel Lim</td><td>Software Engineer</td><td>React, Node.js</td><td>60% free</td><td><button class="btn small">Assign</button></td></tr>
+<tr data-s="Node.js PostgreSQL"><td>Haziq Omar</td><td>Software Engineer</td><td>Node.js, PostgreSQL</td><td>20% free</td><td><button class="btn small">Assign</button></td></tr>
+<tr data-s="Figma"><td>Mei Ling Tan</td><td>UI/UX Designer</td><td>Figma</td><td>40% free</td><td><button class="btn small">Assign</button></td></tr>
+<tr data-s="Jest Postman"><td>Arjun Patel</td><td>Tester</td><td>Jest, Postman</td><td>80% free</td><td><button class="btn small">Assign</button></td></tr>
+</tbody></table>
+</div>
+<div class="card"><h2>Assigned</h2><table id="as"><thead><tr><th>Task</th><th>Employee</th></tr></thead><tbody><tr id="none"><td colspan="2" class="note">Nobody assigned yet.</td></tr></tbody></table></div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+$('#sk').onchange = () => $$('#emp tbody tr').forEach(r => r.hidden = $('#sk').value && !r.dataset.s.includes($('#sk').value));
+$$('#emp button').forEach(b => b.onclick = () => {
+  const r = b.closest('tr'); $('#none')?.remove();
+  $('#as tbody').insertAdjacentHTML('beforeend', `<tr><td>${$('#tk').value}</td><td>${r.cells[0].textContent} (${r.cells[3].textContent})</td></tr>`);
+  toast(r.cells[0].textContent + ' assigned');
+});
+});
+</script>
+</body>
+</html>

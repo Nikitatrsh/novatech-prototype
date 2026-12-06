@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Request Form</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="change-request-form">
+<main>
+<h1>Change Request Form</h1>
+<div class="card">
+<form id="f">
+<div class="f"><label for="pr">Project</label><select id="pr"><option>NT-2027-0001 Mobile booking app</option></select></div>
+<div class="f"><label for="ds">What should change?</label><textarea id="ds" required data-msg="Describe the change"></textarea></div>
+<div class="f"><label for="rs">Reason</label><textarea id="rs" required data-msg="Give a reason"></textarea></div>
+<div class="actions"><button class="btn" type="submit">Create change request</button></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => { banner('ok', 'Change request <b>CR-003</b> created with status Open. The project manager will assess its effect on cost, resources and time.'); $('#f').reset(); });
+});
+</script>
+</body>
+</html>

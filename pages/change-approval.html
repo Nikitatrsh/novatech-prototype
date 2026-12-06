@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Approval</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="change-approval">
+<main>
+<h1>Change Approval</h1>
+<div class="card">
+<h2>CR-001, PDF export of reports <span id="st" class="tag"></span></h2>
+<div id="body"></div>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const s = S.get('change', 'open'), b = $('#body');
+const set = (cls, txt) => { $('#st').className = 'tag ' + cls; $('#st').textContent = txt; };
+if (s === 'open') { set('', 'Open'); b.innerHTML = '<p>NovaTech is still working out the cost, resources and time for this change. You will be notified when it is ready for your decision.</p><p class="note">Prototype: log in as Project Manager and save the Impact Assessment first.</p>'; }
+else {
+  const cost = S.get('ccost'), days = S.get('cdays');
+  b.innerHTML = `<dl class="kv"><dt>Additional cost</dt><dd><b>${money(cost)}</b></dd><dt>Resources</dt><dd>${S.get('cres')}</dd><dt>Time effect</dt><dd>+${days} working days</dd></dl>
+  <div class="actions" id="ac"><button class="btn" id="ok">Approve and pay ${money(cost)}</button><button class="btn danger" id="no">Reject</button></div>
+  <p class="note">Work on the change starts only after you approve. The approval is logged with your name, date and time.</p>`;
+  const paint = () => { const t = S.get('change'); if (t === 'assessed') set('warn', 'Waiting for your decision'); if (t === 'approved') { set('ok', 'Approved'); banner('ok', 'Approved. The extra payment is recorded and the team can start the change.'); } if (t === 'rejected') { set('bad', 'Rejected'); banner('info', 'Rejected. No work starts and the schedule is unchanged.'); } if (t !== 'assessed') $('#ac').hidden = true; };
+  $('#ok').onclick = () => { S.set('change', 'approved'); paint(); };
+  $('#no').onclick = () => { S.set('change', 'rejected'); paint(); };
+  paint();
+}
+});
+</script>
+</body>
+</html>

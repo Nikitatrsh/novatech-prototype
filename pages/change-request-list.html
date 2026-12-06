@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Request List</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="change-request-list">
+<main>
+<h1>Change Request List</h1>
+<div class="card">
+<table><thead><tr><th>ID</th><th>Change</th><th>Raised by</th><th>Status</th><th></th></tr></thead><tbody>
+<tr><td>CR-001</td><td>PDF export of reports</td><td>Client (Alpha Tech)</td><td id="st"></td><td><a class="btn small" href="impact-assessment.html">Assess impact</a></td></tr>
+<tr><td>CR-002</td><td>Booking slot length 45 minutes</td><td>Daniel Lim</td><td><span class="tag ok">Approved (no extra payment)</span></td><td></td></tr>
+</tbody></table>
+<div class="actions"><a class="btn" href="change-request-form.html">New change request</a></div>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+const m = { open: ['Open', ''], assessed: ['Assessed, waiting for client', 'warn'], approved: ['Approved by client', 'ok'], rejected: ['Rejected by client', 'bad'] }[S.get('change', 'open')];
+$('#st').innerHTML = `<span class="tag ${m[1]}">${m[0]}</span>`;
+});
+</script>
+</body>
+</html>

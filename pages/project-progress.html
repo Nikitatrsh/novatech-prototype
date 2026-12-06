@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Progress</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="project-progress">
+<main>
+<h1>Project Progress</h1>
+<div class="card">
+<h2>NT-2027-0001, Mobile booking app</h2>
+<p style="margin-bottom:6px">Overall progress: <b>55%</b></p><div class="bar" style="margin-bottom:16px"><i style="width:55%"></i></div>
+<table><thead><tr><th>Milestone</th><th>Planned end</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+<tr><td>Design</td><td>19 Mar 2027</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="tag ok">Completed</span></td></tr>
+<tr><td>Build</td><td>21 May 2027</td><td><div class="bar"><i style="width:55%"></i></div></td><td><span class="tag info">In progress</span></td></tr>
+<tr><td>Testing</td><td>11 Jun 2027</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="tag">Planned</span></td></tr>
+<tr><td>Release and training</td><td>30 Jun 2027</td><td><div class="bar"><i style="width:0%"></i></div></td><td><span class="tag">Planned</span></td></tr>
+</tbody></table>
+<div class="actions"><a class="btn sec" href="meeting-scheduler.html">Schedule a meeting</a><a class="btn sec" href="change-approval.html">Change requests</a><a class="btn sec" href="project-acceptance.html">Project acceptance</a></div>
+</div>
+<div class="card">
+<h2>Comments and further requirements</h2>
+<ul id="cm" style="padding-left:18px;margin-top:0"><li><b>14 Apr 2027, Alpha Tech:</b> Please add a PDF export of reports (new requirement). <span class="tag info">Taken up as CR-001</span></li></ul>
+<form id="f">
+<div class="f"><label for="tx">Your comment</label><textarea id="tx" required data-msg="Write a comment first"></textarea></div>
+<div class="f"><label><input type="checkbox" id="rq"> This is a new requirement</label></div>
+<div class="actions"><button class="btn" type="submit">Send to project team</button></div>
+</form>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => {
+  const li = document.createElement('li'); li.innerHTML = '<b>Now, Alpha Tech:</b> '; li.append($('#tx').value + ($('#rq').checked ? ' (new requirement)' : ''));
+  $('#cm').append(li); $('#f').reset(); toast('Sent to the project manager');
+});
+});
+</script>
+</body>
+</html>

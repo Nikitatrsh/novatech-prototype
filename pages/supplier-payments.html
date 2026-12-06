@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Payments</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="supplier-payments">
+<main>
+<h1>Supplier Payments</h1>
+<div class="card">
+<table id="t"><thead><tr><th>Supplier</th><th>Month</th><th class="n">Net payable</th><th>Status</th><th></th></tr></thead><tbody>
+<tr data-k="supplierPaid"><td>CloudHost Sdn Bhd</td><td>June 2027</td><td class="n">RM7,600.00</td><td></td><td><button class="btn small">Process payment</button></td></tr>
+<tr><td>DataLink Sdn Bhd</td><td>June 2027</td><td class="n">RM5,320.00</td><td></td><td><button class="btn small">Process payment</button></td></tr>
+<tr><td>CloudHost Sdn Bhd</td><td>May 2027</td><td class="n">RM7,200.00</td><td><span class="tag ok">Paid</span></td><td></td></tr>
+</tbody></table>
+<p class="note">Statements are created by the system at month end. Payment data is encrypted and every payment is logged (NFR-02, NFR-03).</p>
+</div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+$$('#t tbody tr').forEach(r => {
+  const b = r.querySelector('button'); if (!b) return;
+  const paid = () => { r.cells[3].innerHTML = '<span class="tag ok">Paid</span>'; b.remove(); };
+  const pending = () => { r.cells[3].innerHTML = '<span class="tag warn">Awaiting payment</span>'; };
+  r.dataset.k && S.get(r.dataset.k) === 'yes' ? paid() : pending();
+  b.onclick = () => { if (!confirm('Pay ' + r.cells[2].textContent + ' to ' + r.cells[0].textContent + '?')) return; if (r.dataset.k) S.set(r.dataset.k, 'yes'); paid(); toast('Payment recorded'); };
+});
+});
+</script>
+</body>
+</html>

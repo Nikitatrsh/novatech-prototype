@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaTech IT Project Management System: clickable prototype</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<main class="pub" style="max-width:640px">
+<div class="brandline">NovaTech Solutions</div>
+<h1>IT Project Management System</h1>
+<p class="note" style="margin-bottom:20px">Clickable throw-away prototype (SDM Group 26, Task 5.2). Front end only: no server, no database, mock data.</p>
+<div class="card">
+<h2>Start</h2>
+<p>Begin at the login screen, or open the system directly as one of the seven kinds of user.</p>
+<div class="actions"><a class="btn" href="pages/login.html">Open Login</a></div>
+</div>
+<div class="card">
+<h2>Open as a role</h2>
+<table id="t"><tbody></tbody></table>
+</div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+$('#t tbody').innerHTML = Object.keys(ROLES).map(r => `<tr><td>${ROLES[r][0]}</td><td>${ROLES[r][1]}</td><td><button class="btn sec small" data-r="${r}">Open</button></td></tr>`).join('');
+$$('#t button').forEach(b => b.onclick = () => { S.set('role', b.dataset.r); go('pages/' + ROLES[b.dataset.r][2] + '.html'); });
+</script>
+</body>
+</html>

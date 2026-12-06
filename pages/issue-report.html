@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Report</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-screen="issue-report">
+<main>
+<h1>Issue Report</h1>
+<div class="card">
+<form id="f">
+<div class="row">
+<div class="f"><label for="tk">Related task</label><select id="tk"><option>T-101 Booking calendar screens</option><option>T-102 Payment form</option><option>T-103 Email reminders</option></select></div>
+<div class="f"><label for="sv">Severity</label><select id="sv" required data-msg="Choose a severity"><option value="">Choose...</option><option>Critical</option><option selected>Major</option><option>Minor</option></select></div>
+</div>
+<div class="f"><label for="ds">What is the problem?</label><textarea id="ds" required data-msg="Describe the issue"></textarea></div>
+<div class="actions"><button class="btn" type="submit">Report issue</button></div>
+</form>
+</div>
+<div class="card"><h2>Issues I reported</h2>
+<table id="t"><thead><tr><th>ID</th><th>Task</th><th>Severity</th><th>Status</th></tr></thead><tbody>
+<tr><td>ISS-012</td><td>T-101</td><td>Minor</td><td><span class="tag ok">Solved</span></td></tr>
+<tr><td>ISS-013</td><td>T-101</td><td>Major</td><td><span class="tag warn">Open</span></td></tr>
+</tbody></table></div>
+</main>
+<script src="../assets/app.js"></script>
+<script>
+page(() => {
+onSubmit($('#f'), () => {
+  $('#t tbody').insertAdjacentHTML('beforeend', `<tr><td>ISS-014</td><td>${$('#tk').value.split(' ')[0]}</td><td>${$('#sv').value}</td><td><span class="tag warn">Open</span></td></tr>`);
+  banner('ok', 'Issue <b>ISS-014</b> recorded. The project manager can see it and it stays open until solved.'); $('#f').reset();
+});
+});
+</script>
+</body>
+</html>
